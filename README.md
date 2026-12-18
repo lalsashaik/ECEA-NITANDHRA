@@ -163,5 +163,4 @@ Creator & Portal Developer
 B.Tech in Electronics & Communication Engineering (2023–2027)  
 National Institute of Technology, Andhra Pradesh  
 - LinkedIn: [in.linkedin.com/in/lalsashaik](https://in.linkedin.com/in/lalsashaik)  
-- Twitter: [@lalsashaik](https://twitter.com/lalsashaik)  
-- Email: `623174@nitandhra.ac.in`
+- Twitter: [@lalsashaik](https://twitter.com/lalsashaik)
