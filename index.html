@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ECEA | Department of Electronics &amp; Communication Engineering — NIT Andhra Pradesh</title>
+    <meta
+      name="description"
+      content="Official portal of the Electronics and Communication Engineering Association (ECEA) at the National Institute of Technology Andhra Pradesh. Explore events, research projects, faculty, lab resources, hardware inventory, and The ECE Herald."
+    />
+    <meta property="og:title" content="ECEA — NIT Andhra Pradesh" />
+    <meta
+      property="og:description"
+      content="Electronics and Communication Engineering Association, NIT Andhra Pradesh — Innovation, Research, Events, and Student Community."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#f8fafc" />
+    <link rel="icon" type="image/png" href="/assets/ecea-logo2.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Orbitron:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent flash of incorrect theme before React mounts -->
+    <script>
+      (function () {
+        try {
+          var STORAGE_KEY = 'ecea-theme';
+          var saved = localStorage.getItem(STORAGE_KEY);
+          var theme = 'light';
+          if (saved === 'dark') {
+            theme = 'dark';
+          } else if (saved === 'light') {
+            theme = 'light';
+          } else if (saved === 'system') {
+            theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          var root = document.documentElement;
+          if (theme === 'dark') {
+            root.classList.add('dark');
+            root.style.colorScheme = 'dark';
+          } else {
+            root.classList.remove('dark');
+            root.style.colorScheme = 'light';
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="antialiased selection:bg-blue-600/15 selection:text-blue-900 dark:selection:bg-cyan-400/20 dark:selection:text-cyan-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

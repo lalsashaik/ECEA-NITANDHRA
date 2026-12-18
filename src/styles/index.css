@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    /* Institutional Light Palette */
+    --bg-canvas: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-surface-subtle: #f1f5f9;
+    --bg-elevated: #ffffff;
+
+    --text-primary: #0b1f3a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+
+    --brand-navy: #0a244d;
+    --brand-royal: #1d4ed8;
+    --brand-royal-hover: #1e40af;
+    --brand-cyan: #0891b2;
+    --brand-cyan-soft: #ecfeff;
+
+    --border-subtle: #e2e8f0;
+    --border-strong: #cbd5e1;
+
+    --ring-focus: rgba(29, 78, 216, 0.35);
+    --shadow-card: 0 1px 3px rgba(10, 36, 77, 0.06), 0 8px 24px -8px rgba(10, 36, 77, 0.08);
+    --shadow-card-hover: 0 12px 32px -8px rgba(10, 36, 77, 0.14), 0 2px 6px rgba(10, 36, 77, 0.05);
+  }
+
+  .dark {
+    /* Refined Deep Navy & Charcoal Dark Palette */
+    --bg-canvas: #070d19;
+    --bg-surface: #0d1628;
+    --bg-surface-subtle: #111d33;
+    --bg-elevated: #14223b;
+
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+
+    --brand-navy: #0b1f3a;
+    --brand-royal: #3b82f6;
+    --brand-royal-hover: #60a5fa;
+    --brand-cyan: #22d3ee;
+    --brand-cyan-soft: rgba(34, 211, 238, 0.12);
+
+    --border-subtle: rgba(148, 163, 184, 0.16);
+    --border-strong: rgba(148, 163, 184, 0.28);
+
+    --ring-focus: rgba(34, 211, 238, 0.4);
+    --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(148, 163, 184, 0.1);
+    --shadow-card-hover: 0 16px 36px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(34, 211, 238, 0.25);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: clip;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-emblem {
+    font-family: 'Orbitron', var(--font-display), sans-serif;
+  }
+}
+
+@layer utilities {
+  .surface-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+    transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+  }
+
+  .surface-card-hover:hover {
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--border-strong);
+  }
+
+  .text-primary-ink {
+    color: var(--text-primary);
+  }
+
+  .text-secondary-ink {
+    color: var(--text-secondary);
+  }
+
+  .text-muted-ink {
+    color: var(--text-muted);
+  }
+}
+
+/* Smooth ticker marquee */
+@keyframes ecea-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ecea-marquee {
+  display: flex;
+  width: max-content;
+  animation: ecea-marquee 42s linear infinite;
+}
+
+.animate-ecea-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle engineering grid pattern */
+.bg-circuit-grid {
+  background-image:
+    linear-gradient(to right, rgba(29, 78, 216, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 78, 216, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.dark .bg-circuit-grid {
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ecea-marquee {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

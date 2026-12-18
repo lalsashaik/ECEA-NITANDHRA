@@ -1,0 +1,21 @@
+# Dependencies & build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Environment & API keys
+.env
+.env.*
+!.env.example
+
+# Firebase local cache & logs
+.firebase/
+firebase-debug.log*
+firebase-debug.*.log*
+
+# Logs & OS files
+logs/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
